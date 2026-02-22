@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: beauty-detector
+
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/beauty_detector?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+    username: root
+    password: root
+
+  # Redis配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-wait: -1ms
+          max-idle: 8
+          min-idle: 0
+
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:mapper/*.xml
+
+# Sa-Token配置
+sa-token:
+  # token名称
+  token-name: Authorization
+  # token有效期（单位：秒）-1代表永不过期
+  timeout: 86400
+  # token临时有效期（单位：秒）
+  activity-timeout: 3600
+  # 是否允许同一账号并发登录
+  is-concurrent: true
+  # 是否共享token
+  is-share: false
+  # token风格
+  token-style: uuid
+  # 是否输出操作日志
+  is-log: false
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Face++ API配置
+facepp:
+  api-key: YOUR_API_KEY
+  api-secret: YOUR_API_SECRET
+  detect-url: https://api-cn.faceplusplus.com/facepp/v3/detect
+  timeout: 10000
+
+# OpenAI API配置（可选）
+openai:
+  api-key: YOUR_OPENAI_KEY
+  base-url: https://api.openai.com
+  model: gpt-4o-mini
+  timeout: 30000
+
+# OSS配置（阿里云OSS示例）
+oss:
+  endpoint: oss-cn-hangzhou.aliyuncs.com
+  access-key-id: YOUR_ACCESS_KEY
+  access-key-secret: YOUR_ACCESS_SECRET
+  bucket-name: beauty-detector
+  url-prefix: https://beauty-detector.oss-cn-hangzhou.aliyuncs.com/
+
+# 日志配置
+logging:
+  level:
+    com.beauty.detector: debug
+    org.springframework.web: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n"
